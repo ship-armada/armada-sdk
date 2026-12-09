@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { poseidon, Babyjubjub, signEDDSA, verifyEDDSA, getPublicSpendingKey, jubjubInSubgroup } from './index';
+import { poseidon, SpendingCurve, signEDDSA, verifyEDDSA, getPublicSpendingKey, jubjubInSubgroup } from './index';
 
 const R = 52435875175126190479447740508185965837690552500527637822603658699938581184513n;
 
@@ -32,12 +32,12 @@ describe('BLS12-381 primitives via core', () => {
   it('Jubjub packPoint / unpackPoint round-trip and reject a non-point', () => {
     const pub = getPublicSpendingKey(new Uint8Array(32).fill(7));
     expect(jubjubInSubgroup(pub)).toBe(true);
-    const packed = Babyjubjub.packPoint(pub);
+    const packed = SpendingCurve.packPoint(pub);
     expect(packed).toHaveLength(32);
-    expect(Babyjubjub.unpackPoint(packed)).toEqual(pub);
+    expect(SpendingCurve.unpackPoint(packed)).toEqual(pub);
     const bad = Buffer.alloc(32, 0xff);
     bad[31] = 0x7f; // y = 2^255 - 1 >= r
-    expect(Babyjubjub.unpackPoint(bad)).toBeNull();
+    expect(SpendingCurve.unpackPoint(bad)).toBeNull();
   });
 
   // WHY: spend authorization — a signature must verify only for its own message and key, and S >= order

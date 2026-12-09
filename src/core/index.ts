@@ -59,7 +59,8 @@ export type { SpendingKeyPair, ViewingKeyPair, SpendingPublicKey } from '../../v
 export { encodeAddress, decodeAddress } from '../../vendor/railgun-engine/dist/key-derivation/bech32';
 export type { AddressData } from '../../vendor/railgun-engine/dist/key-derivation/bech32';
 
-// BabyJubJub point pack/unpack — the spending-public-key compression used by shareable viewing keys.
-export { Babyjubjub } from '../../vendor/railgun-engine/dist/key-derivation/babyjubjub';
+// Spending-curve point pack/unpack (Jubjub on the BLS12-381 demo branch) — the spending-public-key compression
+// used by shareable viewing keys.
+export { SpendingCurve } from '../../vendor/railgun-engine/dist/key-derivation/spending-curve';
 // BLS12-381 demo branch (armada-poc#674): Jubjub curve checks for spending public keys.
 export { inCurve as jubjubInCurve, inSubgroup as jubjubInSubgroup } from '../../vendor/railgun-engine/dist/utils/bls/jubjub';

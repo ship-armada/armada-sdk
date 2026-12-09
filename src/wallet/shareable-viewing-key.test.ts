@@ -3,7 +3,7 @@
 
 import { describe, it, expect, beforeAll } from 'vitest';
 import msgpack from 'msgpack-lite';
-import { initPoseidonPromise, Babyjubjub } from '../core/index';
+import { initPoseidonPromise, SpendingCurve } from '../core/index';
 import { deriveKeyset } from './derive';
 import { encodeShareableViewingKey, decodeShareableViewingKey } from './shareable-viewing-key';
 
@@ -32,7 +32,7 @@ describe('shareable viewing key — rejects crafted/malformed material (SPEC §4
     (msgpack.encode({ vpriv, spub: spubHex }) as Buffer).toString('hex');
   const goodSpubHex = async (fill: number): Promise<string> => {
     const keyset = await deriveKeyset(new Uint8Array(32).fill(fill));
-    return Buffer.from(Babyjubjub.packPoint(keyset.spendingPublicKey)).toString('hex');
+    return Buffer.from(SpendingCurve.packPoint(keyset.spendingPublicKey)).toString('hex');
   };
 
   it('rejects a non-hex viewing key instead of silently zeroing it (parseInt NaN→0)', async () => {

@@ -39,14 +39,14 @@ export function assertValidViewingPrivateKey(bytes: Uint8Array, label = 'viewing
 }
 
 /**
- * Validate a spending public key (Jubjub on the BLS12-381 demo branch; the function keeps its engine-wide
- * name), narrowing a possibly-null unpack result to a point. Rejects a
+ * Validate a spending public key (Jubjub on the BLS12-381 demo branch), narrowing a possibly-null unpack result
+ * to a point. Rejects a
  * malformed/off-curve unpack (`null`), the identity `(0,1)`, the zero point, points not on the curve,
  * and — critically — points outside the prime-order subgroup (a small-subgroup point would otherwise
  * yield a silently wrong master public key / 0zk address). This mirrors the checks a spend proof's
  * public-key witness implicitly relies on.
  */
-export function assertValidBabyJubjubPublicKey(
+export function assertValidSpendingPublicKey(
   point: readonly [bigint, bigint] | null | undefined,
   label = 'spendingPublicKey',
 ): asserts point is [bigint, bigint] {

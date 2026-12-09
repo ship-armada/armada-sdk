@@ -2,7 +2,7 @@
 // ABOUTME: backend, standing in for an out-of-process signer (HSM/enclave/policy-gated) in tests.
 
 import type { SpendSigner, SpendSignRequest, EddsaSignature } from './index';
-import { assertValidBabyJubjubPublicKey } from './keys-validate';
+import { assertValidSpendingPublicKey } from './keys-validate';
 import { SignerContractViolationError } from '../errors';
 
 /** Signature backend: receives the ENTIRE batch of intents at once, returns one signature per request. */
@@ -25,7 +25,7 @@ export class ExternalSigner implements SpendSigner {
     // The backend is out-of-process/untrusted at this boundary: validate its point before it flows
     // into a circuit witness, so a garbage/off-curve key is a typed error, not a silent bad proof (§4.2).
     const point = await this.publicKeyBackend();
-    assertValidBabyJubjubPublicKey(point, 'ExternalSigner.spendingPublicKey');
+    assertValidSpendingPublicKey(point, 'ExternalSigner.spendingPublicKey');
     return point;
   }
 

@@ -67,7 +67,7 @@ export function childKeyDerivationHardened(
 /**
  * Creates KeyNode from seed
  * @param seed - bip32 seed
- * @returns BjjNode - babyjubjub BIP32Node
+ * @returns KeyNode - spending-key BIP32 node
  */
 export function getMasterKeyFromSeed(seed: string): KeyNode {
   // HMAC with seed to get I
