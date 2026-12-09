@@ -1,5 +1,5 @@
-// ABOUTME: Sanity test for the Phase 0 differential vectors — asserts every fixture is present,
-// ABOUTME: parses, and carries the engine-version stamp. The full core-vs-vector runner lands in Phase 1.
+// ABOUTME: Sanity test for the differential vectors — asserts every fixture is present, parses, and carries the
+// ABOUTME: BLS12-381 provenance stamp (regenerated from the armada-circuits reference by scripts/regen-bls-vectors.mjs).
 
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -29,10 +29,10 @@ describe('Phase 0 differential vectors', () => {
   });
 
   for (const name of EXPECTED) {
-    it(`${name} parses and is stamped with the engine version`, () => {
+    it(`${name} parses and is stamped as BLS12-381 reference output`, () => {
       const parsed = JSON.parse(readFileSync(join(HERE, name), 'utf8'));
-      expect(parsed.engineVersion).toBe('9.6.0');
-      expect(parsed.capturedFromMainSha ?? parsed.base410Sha).toBeTruthy();
+      expect(parsed.curve).toBe('bls12381');
+      expect(parsed.generatedBy).toMatch(/armada-circuits bls\/js/);
     });
   }
 });

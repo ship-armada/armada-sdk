@@ -68,9 +68,12 @@ export function createSnarkjsProver(): ProverAdapter {
     },
 
     async close(): Promise<void> {
-      const curve = (globalThis as unknown as { curve_bn128?: { terminate?: () => Promise<void> } }).curve_bn128;
-      if (curve && typeof curve.terminate === 'function') {
-        await curve.terminate();
+      // snarkjs caches one worker pool per curve on globalThis (BLS12-381 on the demo branch; BN254 kept
+      // for any BN254 artifact a caller still loads). Terminate whichever exist so the process can exit.
+      const g = globalThis as unknown as Record<string, { terminate?: () => Promise<void> } | undefined>;
+      for (const name of ['curve_bls12381', 'curve_bn128']) {
+        const curve = g[name];
+        if (curve && typeof curve.terminate === 'function') await curve.terminate();
       }
     },
   };

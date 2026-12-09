@@ -1,5 +1,5 @@
 // ABOUTME: snarkjs ↔ Groth16Proof coordinate mapping, shared by the same-thread and worker provers.
-// ABOUTME: Drops/restores the homogeneous coords; the on-chain G2 swap is a calldata-layer concern (tx/).
+// ABOUTME: Drops/restores the homogeneous coords; the on-chain EIP-2537 encoding is a calldata-layer concern (tx/).
 
 import type { Groth16Proof } from './index';
 
@@ -30,6 +30,6 @@ export function toSnarkjsProof(p: Groth16Proof): SnarkjsProof {
     pi_b: [[p.b[0][0], p.b[0][1]], [p.b[1][0], p.b[1][1]], ['1', '0']],
     pi_c: [p.c[0], p.c[1], '1'],
     protocol: 'groth16',
-    curve: 'bn128',
+    curve: 'bls12381', // BLS12-381 demo branch (armada-poc#674)
   };
 }

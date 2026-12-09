@@ -46,7 +46,7 @@ export class QuickSyncSchemaError extends ArmadaError {
 
 /**
  * Imported or derived key material failed validation (SPEC §4.2): malformed hex, wrong length, a
- * zero scalar, or a Baby Jubjub point that is off-curve / outside the prime-order subgroup / the
+ * zero scalar, or a spending-key curve point (Jubjub on the BLS12-381 demo branch) that is off-curve / outside the prime-order subgroup / the
  * identity. Rejected, never silently clamped — a clamped key yields a wrong wallet that scans nothing.
  */
 export class InvalidKeyMaterialError extends ArmadaError {

@@ -1,8 +1,6 @@
 {
   "primitive": "TransactionStructV2 serialization (§2)",
-  "engineVersion": "9.6.0",
-  "capturedFromMainSha": "b21d4d9b2fe0e06fa44589de164ba00c54bb2b43",
-  "note": "transact() calldata struct for the captured shape (capture-once snapshot; real Groth16 proof).",
+  "note": "BLS12-381 demo branch: inputs kept from the BN254 capture, curve-dependent outputs recomputed with the reference. The captured BN254 proof was removed; real BLS12-381 proofs are covered by the prover tests.",
   "shape": {
     "nullifiers": 2,
     "commitments": 2
@@ -56,7 +54,7 @@
           }
         ]
       },
-      "boundParamsHash": "0x10b06a44187c4b1c0a275275ae7d03d2b9ee8cad8af98eb0851a65bc2642c3f9",
+      "boundParamsHash": "0x5e53fcbc73a54e7ab82e9147aae08d42070089cc71e0f4f694a23c0ce642c3fc",
       "unshieldPreimage": {
         "npk": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "token": {
@@ -66,34 +64,16 @@
         },
         "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
       },
-      "proof": {
-        "a": {
-          "x": "0x059c9586d1fcc9a66795676e3d8a572e6bedd966aa77fe5d60f248b8df9b74aa",
-          "y": "0x1b961cd9ec85ba46713aad9ff64c8e80c6648d16406f89a86fbca1dfd916ca1d"
-        },
-        "b": {
-          "x": [
-            "0x04f7266863e3e689c3a31c5366dcd871df90e65725468479cc1d66e0f8bf1737",
-            "0x05377b7c480eed8ac807edca127f7c90774f8eeb15be642c30cab0c33d712fb9"
-          ],
-          "y": [
-            "0x00fa0b6e8f29e8013836a1018cc79b83920bfec201d203d6070e7e33b9d8d86b",
-            "0x0695372c604d7b6bec6c3174ee5eff4255e75175e975389c646032aff6ab75db"
-          ]
-        },
-        "c": {
-          "x": "0x15307bd75ff0df2e3ea1b999cac1609c99f55146c5ac7ccd69032c6a1f5cbdd3",
-          "y": "0x1f56bb2e057537e1c0fec7af934b1de0adaa73c98d433b3d659ad4a3a043703f"
-        }
-      },
       "publicSignals": [
         "0x20a4e90a114bdcffddfe1e137af1b6ba388b2bccccb7845d21431c709e279e7a",
-        "0x10b06a44187c4b1c0a275275ae7d03d2b9ee8cad8af98eb0851a65bc2642c3f9",
+        "0x5e53fcbc73a54e7ab82e9147aae08d42070089cc71e0f4f694a23c0ce642c3fc",
         "0x20c16b98b3eee8c7dbe384595db7a97bb641c1fb7da5e21f4f893d9ddb6e6516",
         "0x2e3834b6892808163002bdea9bd5c0cf8a8a8c90db885f6154fbeb3c347cc34c",
         "0x0ad6b2af2508c504490daabcbaa7cb0966f8b308caa9c9465e11fec5484c85d2",
         "0x129d68e51e5993cdcc53740b34aea736b73259d1bfedded968fdd1361d684dfc"
       ]
     }
-  ]
+  ],
+  "curve": "bls12381",
+  "generatedBy": "scripts/regen-bls-vectors.mjs from armada-circuits bls/js @ a4dfaf1"
 }

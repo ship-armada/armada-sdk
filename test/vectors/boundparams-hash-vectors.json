@@ -1,8 +1,6 @@
 {
   "primitive": "boundParams hash (§2)",
-  "engineVersion": "9.6.0",
-  "capturedFromMainSha": "b21d4d9b2fe0e06fa44589de164ba00c54bb2b43",
-  "note": "boundParamsHash = keccak256(abi.encode(boundParams)) % SNARK_SCALAR_FIELD (stock Railgun on-chain hashing).",
+  "note": "BLS12-381 demo branch: inputs kept from the BN254 capture, curve-dependent outputs recomputed with the reference.",
   "vectors": [
     {
       "boundParams": {
@@ -27,7 +25,9 @@
           }
         ]
       },
-      "boundParamsHash": "0x2310b0253dacbbd12c0b069b7e49749eef19b23744cbc5c881c41a4bf27012f5"
+      "boundParamsHash": "0x5374fe981ede5bfae45b4c51ffcaccfc174d9a7fbe853659c5a60fdfe27012f6"
     }
-  ]
+  ],
+  "curve": "bls12381",
+  "generatedBy": "scripts/regen-bls-vectors.mjs from armada-circuits bls/js @ a4dfaf1"
 }

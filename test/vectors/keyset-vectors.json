@@ -1,14 +1,7 @@
 {
   "vectorType": "keyset",
   "primitive": "key-derivation (ARMADA_SDK.md §2)",
-  "engineVersion": "9.6.0",
-  "capturedFromMainSha": "b21d4d9b2fe0e06fa44589de164ba00c54bb2b43",
   "provisional": false,
-  "testnetCrosscheck": {
-    "address": "0zk1qy4xqtzlh3qfhrg4d8xg0mr7qzna3kd6y6udwr4y4pjljaxlm5l43rv7j6fe3z53la5zz8nztyzg59wtgeswfy33gs8a5rl6vg5glsx7lyxr3tgkuld9cutqe08",
-    "result": "byte-identical",
-    "note": "reproduced from a live testnet wallet recovery secret; secret not stored"
-  },
   "vectors": [
     {
       "name": "all-ones",
@@ -16,17 +9,16 @@
       "internalMnemonic": "absurd amount doctor acoustic avoid letter advice cage absurd amount doctor acoustic avoid letter advice cage absurd amount doctor acoustic avoid letter advice comic",
       "encryptionKey": "0x0101010101010101010101010101010101010101010101010101010101010101",
       "keyset": {
-        "masterPublicKey": "0x247451823dfcc889991cde89847e14fc5a902ed5dc820e52537780177cd17269",
-        "nullifyingKey": "0x1fc97e2366f09719d870d2d056b606e4678d98e47018a1e13c151e7307b68a0c",
+        "masterPublicKey": "0x5521d474a3b32f83ea3ff8004bb3b650c640150fb2cecc69b789d0991d66b0a2",
+        "nullifyingKey": "0x70ee5dc8a3e02eecf42c1ede80d2005645c71a24614e7fbaf47980b925a6e6e9",
         "spendingPublicKey": [
-          "0x1503e3c396df1e30bf3fc89d97a7bf2cd2b5e5b39e1a099a5c0862dbaa5988c2",
-          "0x0e83fbda9a2887993d4fd9368463eb8c3d9e01df47418a5214ebe57e0c9dc30d"
+          "0x640d3da23ea7a803b1744d7d5611d111e097ce3f4c779747adbc3bb2d13bf2ba",
+          "0x0b67515c686476a04c16b320fac033583450c00c485f3b4db8789b43a5023624"
         ],
-        "spendingPrivateKey": "0xa637ed80fec9ef2faa82aad19b04849c91e29d6084897059c219f6735fc53777",
-        "viewingPublicKey": "0x6c242244b7d1e35e201c8aa70747dd2a456ba96318c51c52ffb9fdb7b6bc2783",
-        "viewingPrivateKey": "0xe9c0b4b38415170876234dcfbf8451bbe97c88adfb5249a5f77ca4c9dd6730e5",
-        "shieldedAddress": "0zk1qyj8g5vz8h7v3zvern0gnpr7zn794ypw6hwgyrjj2dmcq9mu69exnrv7j6fe3z53lakzggjyklg7xh3qrj92wp68m54y26afvvvv28zjl7ulmdakhsncxr5stlf",
-        "walletId": "00e781fb8fcb252a2113e4847c7ed911229100d9feb6ee126bc171f1eed506f1"
+        "spendingPrivateKey": "0x1d7ece51b13ec9691c17b10b065592a4b82456ece9136c1ba55d7f3260f27d31",
+        "viewingPublicKey": "0xfae25da31c503ac0c6b871c4304bb4ce9c02a7bef73b1efb737d8c7778ced196",
+        "viewingPrivateKey": "0x90c6e52b6b298623bfe1213645e06c141e3690f40baf05e92c4a2b27517372eb",
+        "shieldedAddress": "0zk1q92jr4r55wejlql28luqqjankegvvsq4p7evanrfk7yapxgav6c29rv7j6fe3z53llawyhdrr3gr4sxxhpcugvztkn8fcq48hmmnk8hmwd7ccamcemgev6y8spn"
       },
       "derivation": {
         "path": "rootSecret -> deriveInternalMnemonic (BIP-39 entropyToMnemonic) -> createWalletFromMnemonic(index=0)",
@@ -39,17 +31,16 @@
       "internalMnemonic": "absurd avoid scissors anxiety gather lottery category door army half long cage bachelor another expect people blade school educate curtain scrub monitor lady beyond",
       "encryptionKey": "0x0101010101010101010101010101010101010101010101010101010101010101",
       "keyset": {
-        "masterPublicKey": "0x2e15539fe5ac8cd2a74fbcf01ce561109332e3c662ccbd492a5330a153ae07e1",
-        "nullifyingKey": "0x108a2a736cf86eab66b11baa3cd853b07dea8ce5c91fa6c0a2fc369f250c35d1",
+        "masterPublicKey": "0x23f3b98708d31f1e90f3658b0e091be2c7f94d2ea79cefaa04c01a578f06c0c0",
+        "nullifyingKey": "0x34349fb9302f365f045723c45407e430f0026c545e29a2c67d72905f87212c77",
         "spendingPublicKey": [
-          "0x22824a635727eb1c6d24fb7dac9d008a8042a613301fde159673f20bdfa10074",
-          "0x1e56a6f6572fc84878dd7f0595b143b715215b911e5cf46dd3ee14663c7733b6"
+          "0x02e446a0b8665989434dccd24b85e6f8b76c46b0ea4870ce9f84dccfc77f6889",
+          "0x45b60de8c968458ae9c41db41c946d4eb34bb33c4ddbb23db7b193350f3c6be5"
         ],
-        "spendingPrivateKey": "0x6555dcec7eae27f631d540f94a7ed2549ff45cee5d885a53eee01dc4e507d3a1",
-        "viewingPublicKey": "0x3e6fc88bb005f36b59d17a640e88955bf3dd454b9c465dd54af3ad85afc4a2ce",
-        "viewingPrivateKey": "0x61693d3cf5a1f0c0563b116b644402bf347460126b5689cc2043ca4752271b8b",
-        "shieldedAddress": "0zk1qyhp25ulukkge548f770q889vygfxvhrce3ve02f9ffnpg2n4cr7rrv7j6fe3z53lulxljytkqzlx66e69axgr5gj4dl8h29fwwyvhw4fte6mpd0cj3vuwkxk3s",
-        "walletId": "748ef891de9ba8e55ab24b24ee1877c2f5f1ae46ad0f032cc0baf5c66b4d3ddb"
+        "spendingPrivateKey": "0x464765b5b2460089103ef03e6585341e513f9a64333d7c3a89700f4815f6b2d2",
+        "viewingPublicKey": "0xbd4c4cce9c2d8e7ccc1794721b4e3e645ec5b0364477dc4b97b9181bff82cd43",
+        "viewingPrivateKey": "0x3c7bed95da598191dd41490d00b5c5ff251f8327275d6037ee2cd5ea470125e7",
+        "shieldedAddress": "0zk1qy3l8wv8prf3785s7djckrsfr03v072d96neema2qnqp54u0qmqvprv7j6fe3z53l775cnxwnskculxvz728yx6w8ej9a3dsxez80hztj7u3sxllstx5x6vpx9l"
       },
       "derivation": {
         "path": "rootSecret -> deriveInternalMnemonic (BIP-39 entropyToMnemonic) -> createWalletFromMnemonic(index=0)",
@@ -62,22 +53,24 @@
       "internalMnemonic": "physical nest impulse hurt ask clip half total detail food olympic valve just fan spread kid tiger lesson shy foil seven pudding planet brass",
       "encryptionKey": "0x0101010101010101010101010101010101010101010101010101010101010101",
       "keyset": {
-        "masterPublicKey": "0x2f9418b3abead16f97087725c3a452c27cb90f5c35e50b9306802a18b1d2a706",
-        "nullifyingKey": "0x0bdf3faf3d5b4dcb151481513f5ff5958316ca6c0d95f6dfd5c8d0701301fda6",
+        "masterPublicKey": "0x35e011c03c193a08ac29749e301666b4f15c2fe278b227d2c57af6a0489f054a",
+        "nullifyingKey": "0x419a6c650b7e0e9e5270cfceecf6233c5a39110f364781437d352307952f1f1f",
         "spendingPublicKey": [
-          "0x0bc089b8f899aa392dc62b0abc9a5340156c6c67e71c8dadfc44322f1ad13c84",
-          "0x0f15bc8718651654411ef26972bd6260433c219e0bc4e7213c455768e711ca73"
+          "0x4df06205b7098922ad92f186b9046464ebcd13b3e9b57b779bc6c54b3f0a773b",
+          "0x19e786e7a84a8696e7db171bcb49af631b061e7ee0d5c06bf41deecde8959083"
         ],
-        "spendingPrivateKey": "0x2b2f0ca38e719ddc8ea7407e860fcfcfc9e30fd3159b5a32fcd59d082021d71c",
-        "viewingPublicKey": "0xd60131b7f0a731ea3bc087165760627ffb06fb30f279291b20f3c4a95ef1528b",
-        "viewingPrivateKey": "0x3fb11f8b41527f2b7976be457e848d13f4466482c046517bf080305ceada4f42",
-        "shieldedAddress": "0zk1qyhegx9n404dzmuhppmjtsay2tp8ewg0ts672zunq6qz5x9362nsdrv7j6fe3z53lltqzvdh7znnr63mczr3v4mqvfllkphmxre8j2gmyreuf22779fgkwuhryy",
-        "walletId": "3957948dd7dd0c990e4cdb3b99b75e059ae0183753246ad8401aa13ca3eb2ae7"
+        "spendingPrivateKey": "0x838ad5e3ce352c8d610e4fbc6ca2a78f2847d441e81160311a3071b14f708393",
+        "viewingPublicKey": "0xf6e943e5f7b751a47efcc90816edb925e372ce4cb3e749c627dfd43c3750af18",
+        "viewingPrivateKey": "0xcaa2fcc7bcb63b1b4bfdc2334505b8d5735ca871c1eca241a84401713905c2cc",
+        "shieldedAddress": "0zk1qy67qywq8svn5z9v996fuvqkv660zhp0ufutyf7jc4a0dgzgnuz54rv7j6fe3z53llmwjsl977m4rfr7lnyss9hdhyj7xukwfje7wjwxyl0ag0ph2zh3s8leaky"
       },
       "derivation": {
         "path": "rootSecret -> deriveInternalMnemonic (BIP-39 entropyToMnemonic) -> createWalletFromMnemonic(index=0)",
         "note": "Phase-1 mnemonic-shim path (apps/armada-interface/src/lib/crypto/kdf.ts). encryptionKey does NOT affect identity."
       }
     }
-  ]
+  ],
+  "curve": "bls12381",
+  "generatedBy": "scripts/regen-bls-vectors.mjs from armada-circuits bls/js @ a4dfaf1",
+  "note": "BLS12-381 demo branch: inputs kept from the BN254 capture, curve-dependent outputs recomputed with the reference. The BN254 testnet cross-check and walletId were dropped."
 }

@@ -210,7 +210,7 @@ export type { ShieldData, CrossChainShieldIntent, CrossChainShieldIntentTypedDat
 export { planTransfer, planWitnessInputs } from './plan';
 export type { PlanTransferParams, TransferOutputRequest, FeeRequest } from './plan';
 
-// transact() calldata serializer (inverse of decodeTransact) — proof G2 swap + Transaction structs.
+// transact() calldata serializer (inverse of decodeTransact) — EIP-2537 proof encoding + Transaction structs.
 export { buildTransactCalldata, transactionToTuple } from './serialize';
 export type { TransactionData, TransactionBoundParams } from './serialize';
 

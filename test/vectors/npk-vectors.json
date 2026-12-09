@@ -1,18 +1,18 @@
 {
   "primitive": "note-public-key (§2)",
-  "engineVersion": "9.6.0",
-  "capturedFromMainSha": "b21d4d9b2fe0e06fa44589de164ba00c54bb2b43",
-  "note": "npk = f(masterPublicKey, random) per engine calculateNpk.",
+  "note": "BLS12-381 demo branch: inputs kept from the BN254 capture, curve-dependent outputs recomputed with the reference.",
   "vectors": [
     {
       "masterPublicKey": "0x247451823dfcc889991cde89847e14fc5a902ed5dc820e52537780177cd17269",
       "random": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
-      "npk": "0x090969a14487b4522ab6ddcbd665af257b49402e712affd4c4b6534db7965e46"
+      "npk": "0x4ade00151841a28b07c654ab12d07a7860f322e732bdce612622cce31c4cc152"
     },
     {
       "masterPublicKey": "0x247451823dfcc889991cde89847e14fc5a902ed5dc820e52537780177cd17269",
       "random": "00112233445566778899aabbccddeeff",
-      "npk": "0x00d517c8679991b85b1ba9dfbc6a23da28d579db2f5149b08c4f4219dfc642b2"
+      "npk": "0x692a9623db935eea2e2f8716bd469e50e4980a05a11fde008d3fc3def25a786c"
     }
-  ]
+  ],
+  "curve": "bls12381",
+  "generatedBy": "scripts/regen-bls-vectors.mjs from armada-circuits bls/js @ a4dfaf1"
 }

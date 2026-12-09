@@ -1,5 +1,5 @@
 // ABOUTME: LocalSigner (SPEC §4.2.1) — the default SpendSigner, holding the spending private key
-// ABOUTME: derived from a rootSecret. Signs each intent digest with BabyJubjub EdDSA via core.
+// ABOUTME: derived from a rootSecret. Signs each intent digest with EdDSA via core (Jubjub on the BLS12-381 demo branch).
 
 import { signEDDSA } from '../core/index';
 import { deriveKeyset, deriveKeysetFromMnemonic } from './derive';

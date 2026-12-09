@@ -8,6 +8,16 @@ replacement of the Railgun SDK stack (`@railgun-community/engine` 9.5.1, `wallet
 conclusions of the July 2026 SDK-usage analysis (branch `iskay/railgun-sdk-usage-analysis`) and the
 Claimable Shielded Payments brief, neither of which will necessarily be available later.
 
+> **BLS12-381 demo branch (`feature/bls12-381`, armada-poc#674; never merged to `main`).** On this branch the
+> pinned core runs over **BLS12-381** instead of BN254, so the byte-compatibility targets below change:
+> - Poseidon is over the BLS12-381 scalar field. Its parameters (`vendor/railgun-engine/src/utils/bls/poseidon-bls12-381.json`) are copied from armada-circuits `bls/params`, and the TypeScript implementation replaces `poseidon-hash-wasm` and circomlibjs.
+> - EdDSA spend authorization is over **Jubjub**, with BLAKE2b-512 key expansion and nonces. The BIP-32 HMAC domain is `"jubjub seed"`. Point checks and packing use Jubjub.
+> - `SNARK_PRIME` and `MERKLE_ZERO_VALUE` are the BLS12-381 values.
+> - Proof calldata uses the EIP-2537 `SnarkProof` layout (`src/tx/serialize.ts`, `TRANSACTION_STRUCT`), with no G2 swap.
+> - `test/vectors/` is regenerated from the independent armada-circuits reference by `scripts/regen-bls-vectors.mjs`, so parity is now against that reference, not stock-engine captures.
+>
+> The authority for these values is armada-circuits `docs/BLS_PRIMITIVES.md` (branch `feature/bls12-381`). Note encryption (Curve25519 ECIES) is unchanged.
+
 ### Implementation readiness
 
 | Section | Status |

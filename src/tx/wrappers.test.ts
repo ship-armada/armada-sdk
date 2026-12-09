@@ -44,28 +44,28 @@ const expectRecovered = (data: string): void => {
 };
 
 describe('wrapper calldata builders (§4.6)', () => {
-  it('atomicCrossChainUnshield — selector 0x2bcba06a, embedded Transaction round-trips', () => {
+  it('atomicCrossChainUnshield — selector 0xfd0fcb1e, embedded Transaction round-trips', () => {
     const { to, data } = buildAtomicCrossChainUnshieldCalldata(tx(), {
       poolAddress: POOL, destinationDomain: 3, finalRecipient: `0x${'ab'.repeat(20)}`, maxFee: 500n, uniqueNonce: 7n,
     });
     expect(to).toBe(POOL);
-    expect(data.slice(0, 10)).toBe('0x2bcba06a');
+    expect(data.slice(0, 10)).toBe('0xfd0fcb1e');
     expectRecovered(data);
   });
 
-  it('lendAndShield — selector 0xf2987ad1, targets the adapter, round-trips', () => {
+  it('lendAndShield — selector 0xfc763c36, targets the adapter, round-trips', () => {
     const { to, data } = buildLendAndShieldCalldata(tx(), { adapterAddress: ADAPTER, npk: 42n, shieldCiphertext: shieldCt });
     expect(to).toBe(ADAPTER);
-    expect(data.slice(0, 10)).toBe('0xf2987ad1');
+    expect(data.slice(0, 10)).toBe('0xfc763c36');
     expectRecovered(data);
   });
 
-  it('redeemAndShield — selector 0x7e220759, two-note fee params, round-trips', () => {
+  it('redeemAndShield — selector 0x6620737f, two-note fee params, round-trips', () => {
     const { to, data } = buildRedeemAndShieldCalldata(tx(), {
       adapterAddress: ADAPTER, npk: 42n, shieldCiphertext: shieldCt, feeNpk: 43n, feeShieldCiphertext: shieldCt, feeAmount: 1000n,
     });
     expect(to).toBe(ADAPTER);
-    expect(data.slice(0, 10)).toBe('0x7e220759');
+    expect(data.slice(0, 10)).toBe('0x6620737f');
     expectRecovered(data);
   });
 

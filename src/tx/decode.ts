@@ -14,7 +14,9 @@ import type { DecodedTransact, DecodedBoundParams } from './index';
  */
 export const TRANSACTION_STRUCT =
   '(' +
-  '((uint256,uint256),(uint256[2],uint256[2]),(uint256,uint256)) proof,' +
+  // BLS12-381 demo branch (armada-poc#674): SnarkProof in EIP-2537 layout — G1 (uint256[2] x, uint256[2] y),
+  // G2 (uint256[4] x, uint256[4] y), each coordinate as [hi, lo] words (Fp2: c0 then c1).
+  '((uint256[2],uint256[2]),(uint256[4],uint256[4]),(uint256[2],uint256[2])) proof,' +
   'bytes32 merkleRoot,' +
   'bytes32[] nullifiers,' +
   'bytes32[] commitments,' +
@@ -44,8 +46,8 @@ const UNSHIELD_NONE = 0;
 
 const iface = new Interface(TRANSACT_ABI as unknown as string[]);
 const wrapperIface = new Interface(WRAPPER_ABI as unknown as string[]);
-// Selector → wrapper function name (each embeds the Transaction at arg 0). Verified: 0x2bcba06a /
-// 0xf2987ad1 / 0x7e220759 (ethers id(sig).slice(0,10)).
+// Selector → wrapper function name (each embeds the Transaction at arg 0). Verified: 0xfd0fcb1e /
+// 0xfc763c36 / 0x6620737f (ethers id(sig).slice(0,10)).
 const WRAPPER_FN_BY_SELECTOR: Record<string, string> = {};
 for (const fn of ['atomicCrossChainUnshield', 'lendAndShield', 'redeemAndShield']) {
   WRAPPER_FN_BY_SELECTOR[wrapperIface.getFunction(fn)!.selector] = fn;

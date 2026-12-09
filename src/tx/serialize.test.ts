@@ -75,17 +75,50 @@ describe('buildTransactCalldata (§4.6)', () => {
     expect(decoded!.commitmentCiphertexts).toHaveLength(1);
   });
 
-  it('applies the on-chain G2 coordinate swap to the proof', async () => {
+  // WHY: the pool's verifier passes these words straight to the EIP-2537 precompiles, which expect each
+  // 381-bit coordinate as 64 big-endian bytes (here [hi, lo] words) and Fp2 as c0 then c1. A BN254-style
+  // c1/c0 swap or a single-word coordinate would make every real proof fail on-chain.
+  it('encodes the proof in the EIP-2537 layout (no G2 swap)', async () => {
     const { note, ct } = await makeCt(1n);
     const tx: TransactionData = { proof: PROOF, merkleRoot: 1n, nullifiers: [9n], commitments: [note.hash], boundParams: bp([ct]) };
     const { data } = buildTransactCalldata([tx], POOL);
 
-    const [transactions] = iface.decodeFunctionData('transact', data) as unknown as [Array<{ proof: [bigint[], bigint[][], bigint[]] }>];
+    const [transactions] = iface.decodeFunctionData('transact', data) as unknown as [Array<{ proof: [bigint[][], bigint[][], bigint[][]] }>];
     const proof = transactions[0]!.proof;
-    expect(proof[0]).toEqual([1n, 2n]); // a unchanged
-    expect(proof[1][0]).toEqual([4n, 3n]); // b.x swapped from [3,4]
-    expect(proof[1][1]).toEqual([6n, 5n]); // b.y swapped from [5,6]
-    expect(proof[2]).toEqual([7n, 8n]); // c unchanged
+    expect(proof[0]).toEqual([[0n, 1n], [0n, 2n]]); // a: x, y as [hi, lo]
+    expect(proof[1][0]).toEqual([0n, 3n, 0n, 4n]); // b.x: c0=3 then c1=4
+    expect(proof[1][1]).toEqual([0n, 5n, 0n, 6n]); // b.y: c0=5 then c1=6
+    expect(proof[2]).toEqual([[0n, 7n], [0n, 8n]]); // c
+  });
+
+  // WHY: real coordinates use all 381 bits; the top 125 bits must land in the hi word and the rest in lo.
+  it('splits a full-width coordinate into [hi, lo] words', async () => {
+    const big = (1n << 380n) + (1n << 256n) + 5n; // < p, with bits above 2^256
+    const { note, ct } = await makeCt(1n);
+    const tx: TransactionData = {
+      proof: { ...PROOF, a: [big.toString(), '2'] },
+      merkleRoot: 1n, nullifiers: [9n], commitments: [note.hash], boundParams: bp([ct]),
+    };
+    const { data } = buildTransactCalldata([tx], POOL);
+    const [transactions] = iface.decodeFunctionData('transact', data) as unknown as [Array<{ proof: [bigint[][], bigint[][], bigint[][]] }>];
+    expect(transactions[0]!.proof[0][0]).toEqual([(1n << 124n) + 1n, 5n]);
+  });
+
+  // WHY: a coordinate >= p is not a valid encoding; refuse it before it reaches the chain.
+  it('rejects a non-canonical proof coordinate', async () => {
+    const p = 0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaabn;
+    const { note, ct } = await makeCt(1n);
+    const tx: TransactionData = {
+      proof: { ...PROOF, c: [p.toString(), '8'] },
+      merkleRoot: 1n, nullifiers: [9n], commitments: [note.hash], boundParams: bp([ct]),
+    };
+    expect(() => buildTransactCalldata([tx], POOL)).toThrow(/canonical/);
+  });
+
+  // WHY: cross-repo anchor — the SDK's transact() ABI must hash to the selector of the BLS12-381 pool
+  // compiled on armada-poc feature/674-bls12-381-demo (0x653233d0); a mismatch means the struct layouts drifted.
+  it('transact() selector matches the BLS12-381 demo pool', () => {
+    expect(iface.getFunction('transact')!.selector).toBe('0x653233d0');
   });
 
   it('preserves note ciphertexts (decoded fee note decrypts back)', async () => {

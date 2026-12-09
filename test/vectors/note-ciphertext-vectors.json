@@ -1,8 +1,6 @@
 {
   "primitive": "note ciphertext V2 / ECIES (§2)",
-  "engineVersion": "9.6.0",
-  "capturedFromMainSha": "b21d4d9b2fe0e06fa44589de164ba00c54bb2b43",
-  "note": "commitmentCiphertext (AES-256-GCM envelope + blinded Curve25519 keys); receiver viewing key decrypts to the note.",
+  "note": "BLS12-381 demo branch: inputs kept from the BN254 capture, curve-dependent outputs recomputed with the reference. Encryption is curve-independent; data unchanged.",
   "receiverViewingPublicKey": "0x3e6fc88bb005f36b59d17a640e88955bf3dd454b9c465dd54af3ad85afc4a2ce",
   "commitmentCiphertext": [
     {
@@ -29,5 +27,7 @@
       "memo": "0x",
       "annotationData": "0x0012c5aebad7ede4ae86231e5c67c931b2e5ea7b63a23c56988ec0ce4aec78008752a48f8aa16e796a6c5556188e2fa13b0ff7172b2026c912ca99f9e4da"
     }
-  ]
+  ],
+  "curve": "bls12381",
+  "generatedBy": "scripts/regen-bls-vectors.mjs from armada-circuits bls/js @ a4dfaf1"
 }

@@ -1,10 +1,10 @@
-// ABOUTME: Key-material validation (SPEC §4.2) — strict hex parsing + Baby Jubjub point checks
+// ABOUTME: Key-material validation (SPEC §4.2) — strict hex parsing + spending-key curve checks (Jubjub on the BLS12-381 demo branch)
 // ABOUTME: (on-curve, prime-order subgroup, non-identity, non-zero). Reject, never silently clamp.
 
-import { babyjub } from '@railgun-community/circomlibjs';
+import { jubjubInCurve, jubjubInSubgroup } from '../core/index';
 import { InvalidKeyMaterialError } from '../errors';
 
-// The Baby Jubjub neutral element (identity): 0*G = (0, 1). Not a valid public key.
+// The twisted-Edwards neutral element (identity): 0*G = (0, 1). Not a valid public key.
 const IDENTITY: readonly [bigint, bigint] = [0n, 1n];
 
 /**
@@ -39,7 +39,8 @@ export function assertValidViewingPrivateKey(bytes: Uint8Array, label = 'viewing
 }
 
 /**
- * Validate a Baby Jubjub public key, narrowing a possibly-null unpack result to a point. Rejects a
+ * Validate a spending public key (Jubjub on the BLS12-381 demo branch; the function keeps its engine-wide
+ * name), narrowing a possibly-null unpack result to a point. Rejects a
  * malformed/off-curve unpack (`null`), the identity `(0,1)`, the zero point, points not on the curve,
  * and — critically — points outside the prime-order subgroup (a small-subgroup point would otherwise
  * yield a silently wrong master public key / 0zk address). This mirrors the checks a spend proof's
@@ -62,10 +63,10 @@ export function assertValidBabyJubjubPublicKey(
   if (x === 0n && y === 0n) {
     throw new InvalidKeyMaterialError(`${label}: zero point`);
   }
-  if (!babyjub.inCurve(point as [bigint, bigint])) {
-    throw new InvalidKeyMaterialError(`${label}: point not on the Baby Jubjub curve`);
+  if (!jubjubInCurve(point as [bigint, bigint])) {
+    throw new InvalidKeyMaterialError(`${label}: point not on the Jubjub curve`);
   }
-  if (!babyjub.inSubgroup(point as [bigint, bigint])) {
+  if (!jubjubInSubgroup(point as [bigint, bigint])) {
     throw new InvalidKeyMaterialError(`${label}: point not in the prime-order subgroup`);
   }
 }

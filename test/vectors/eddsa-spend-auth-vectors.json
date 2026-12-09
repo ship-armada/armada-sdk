@@ -1,8 +1,6 @@
 {
   "primitive": "spend-authorization EdDSA (§2)",
-  "engineVersion": "9.6.0",
-  "capturedFromMainSha": "b21d4d9b2fe0e06fa44589de164ba00c54bb2b43",
-  "note": "message = poseidon([merkleRoot, boundParamsHash, ...nullifiers, ...commitmentsOut]); BabyJubjub EdDSA sign over it.",
+  "note": "BLS12-381 demo branch: inputs kept from the BN254 capture, curve-dependent outputs recomputed with the reference. Signed by keyset vector 0 (BLS12-381 keys).",
   "deterministic": true,
   "vectors": [
     {
@@ -18,18 +16,21 @@
           "0x0a7304e777dc2fe88b82ebd981b185fada56303d64473ba8401da97a2750c199"
         ]
       },
-      "message": "0x1736e3c71f4360b388fe63e8f4c068753fd7cde4332538b135275cc3092cc3b2",
+      "message": "0x22d01faf2954702cea43ffe243d62074d8396a6f376986ea114f46ad4cfeb09b",
       "spendingPublicKey": [
-        "0x1503e3c396df1e30bf3fc89d97a7bf2cd2b5e5b39e1a099a5c0862dbaa5988c2",
-        "0x0e83fbda9a2887993d4fd9368463eb8c3d9e01df47418a5214ebe57e0c9dc30d"
+        "0x640d3da23ea7a803b1744d7d5611d111e097ce3f4c779747adbc3bb2d13bf2ba",
+        "0x0b67515c686476a04c16b320fac033583450c00c485f3b4db8789b43a5023624"
       ],
       "signature": {
         "R8": [
-          "0x19ea4d5e6a413fcd2479153014bc97d0c57019c5361f3905a8e5350ed1c6e58f",
-          "0x0146a9e4dc5374ca363157f4ec052534f625de514f2dffbcc733424531ae02f1"
+          "0x038815d2593063b126b2551fe9e6007c0a699311f884f713b750f6e85ac7d45a",
+          "0x668160126c626e6ffc85dc35e23b559cbf82203d987607d00b391d19f7ce6e50"
         ],
-        "S": "0x01fb95b20f8a6362854b8fcb0604e924661d5a68c4a373aadc73fc604d854c1d"
-      }
+        "S": "0x0106c7c13e13b8974f7c8505b03bc4fabccbc5e32c216df74feebfdfd4f233e3"
+      },
+      "spendingPrivateKey": "0x1d7ece51b13ec9691c17b10b065592a4b82456ece9136c1ba55d7f3260f27d31"
     }
-  ]
+  ],
+  "curve": "bls12381",
+  "generatedBy": "scripts/regen-bls-vectors.mjs from armada-circuits bls/js @ a4dfaf1"
 }

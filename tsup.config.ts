@@ -64,9 +64,8 @@ export default defineConfig([
     noExternal: [
       'assert',
       'ethers',
-      '@railgun-community/circomlibjs',
-      '@railgun-community/poseidon-hash-wasm',
       '@railgun-community/curve25519-scalarmult-wasm',
+      'browserify-aes', // direct dependency since circomlibjs (which pulled it in) was dropped on the BLS12-381 branch
       '@noble/ciphers',
       '@noble/ed25519',
       '@noble/hashes',

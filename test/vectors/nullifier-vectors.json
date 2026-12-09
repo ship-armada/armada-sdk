@@ -1,29 +1,29 @@
 {
   "primitive": "nullifier (§2)",
-  "engineVersion": "9.6.0",
-  "capturedFromMainSha": "b21d4d9b2fe0e06fa44589de164ba00c54bb2b43",
-  "note": "nullifier = getNullifier(nullifyingKey, leafIndex) (Poseidon-based).",
+  "note": "BLS12-381 demo branch: inputs kept from the BN254 capture, curve-dependent outputs recomputed with the reference.",
   "nullifyingKey": "0x1fc97e2366f09719d870d2d056b606e4678d98e47018a1e13c151e7307b68a0c",
   "vectors": [
     {
       "nullifyingKey": "0x1fc97e2366f09719d870d2d056b606e4678d98e47018a1e13c151e7307b68a0c",
       "leafIndex": 0,
-      "nullifier": "0x20c16b98b3eee8c7dbe384595db7a97bb641c1fb7da5e21f4f893d9ddb6e6516"
+      "nullifier": "0x57030e89dfcdc10ce6e3451d84c52c4b6afd7b44b74ad2227f9ee07eefb00309"
     },
     {
       "nullifyingKey": "0x1fc97e2366f09719d870d2d056b606e4678d98e47018a1e13c151e7307b68a0c",
       "leafIndex": 1,
-      "nullifier": "0x2e3834b6892808163002bdea9bd5c0cf8a8a8c90db885f6154fbeb3c347cc34c"
+      "nullifier": "0x639ff7ac51ab8abca04e33a2c49579748dee617e84f7a685563a5f91f52f6af1"
     },
     {
       "nullifyingKey": "0x1fc97e2366f09719d870d2d056b606e4678d98e47018a1e13c151e7307b68a0c",
       "leafIndex": 42,
-      "nullifier": "0x1ce44dc8f637c6232d1736474c8e05f32d3be1a65b043e58a5efc46797be8921"
+      "nullifier": "0x1b6e370bb00b5f6ee5630f5104ab7e6888e6f2ab03dfa8e01a74e7f0d1483309"
     },
     {
       "nullifyingKey": "0x1fc97e2366f09719d870d2d056b606e4678d98e47018a1e13c151e7307b68a0c",
       "leafIndex": 65535,
-      "nullifier": "0x201c00d12995c5483b0daf6b9e8a187d36fa76010ef3ee9b850c564579b90715"
+      "nullifier": "0x378b8f9c5758b009ed900687da281f93f28b14bd55c292c9c4459044a6fa200b"
     }
-  ]
+  ],
+  "curve": "bls12381",
+  "generatedBy": "scripts/regen-bls-vectors.mjs from armada-circuits bls/js @ a4dfaf1"
 }

@@ -21,7 +21,8 @@ const ctTuple = (c: CommitmentCiphertextV2) => [
   c.memo.startsWith('0x') ? c.memo : `0x${c.memo}`,
 ];
 
-const ZERO_PROOF = [[0n, 0n], [[0n, 0n], [0n, 0n]], [0n, 0n]];
+// SnarkProof in the BLS12-381 demo branch's EIP-2537 layout (G1 [hi, lo] words; G2 c0 then c1).
+const ZERO_PROOF = [[[0n, 0n], [0n, 0n]], [[0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n]], [[0n, 0n], [0n, 0n]]];
 const ZERO_PREIMAGE = [b32(0n), [0, ZeroAddress, 0n], 0n];
 
 describe('decodeTransact (§4.6)', () => {

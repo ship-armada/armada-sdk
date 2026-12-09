@@ -2,7 +2,8 @@ import { KeyNode } from '../models/engine-types';
 import { fromUTF8String, ByteUtils } from '../utils/bytes';
 import { sha512HMAC } from '../utils/hash';
 
-const CURVE_SEED = fromUTF8String('babyjubjub seed');
+// BLS12-381 demo branch (armada-poc#674): new HMAC domain so Jubjub keys never coincide with BabyJubJub keys.
+const CURVE_SEED = fromUTF8String('jubjub seed');
 
 /**
  * Tests derivation path to see if it's valid

@@ -1,5 +1,7 @@
 import { utils as utilsEd25519, Point, getPublicKey, sign, verify, CURVE } from '@noble/ed25519';
-import { eddsa, Signature } from '@railgun-community/circomlibjs';
+// BLS12-381 demo branch (armada-poc#674): EdDSA-Poseidon over Jubjub replaces circomlibjs's BabyJubJub eddsa.
+import * as eddsa from './bls/eddsa';
+import { Signature } from './bls/eddsa';
 import { poseidonHex } from './poseidon';
 import { ByteUtils } from './bytes';
 import { sha256, sha512 } from './hash';

@@ -1,7 +1,8 @@
 // ABOUTME: core/ — the PINNED, byte-compatible crypto core surface. Re-exports primitives adapted
 // ABOUTME: from the vendored Railgun engine (SPEC §2/§3.2); byte-parity enforced by test/vectors.
 
-// Poseidon(BN254) — the foundational hash. `initPoseidonPromise` must resolve before use (WASM init).
+// Poseidon over the BLS12-381 scalar field (demo branch, armada-poc#674) — the foundational hash.
+// `initPoseidonPromise` is kept for API compatibility and resolves immediately (no WASM).
 export { poseidon, poseidonHex, initPoseidonPromise } from '../../vendor/railgun-engine/dist/utils/poseidon';
 
 // curve25519 scalar-mult WASM init — must resolve before ECDH note decryption (`getSharedSymmetricKey`).
@@ -24,7 +25,7 @@ export { verifyMerkleProof, createDummyMerkleProof } from '../../vendor/railgun-
 export { hashLeftRight } from '../../vendor/railgun-engine/dist/merkletree/merkle-math';
 export { MERKLE_ZERO_VALUE, MERKLE_ZERO_VALUE_BIGINT, TREE_DEPTH } from '../../vendor/railgun-engine/dist/models/merkletree-types';
 
-// Spend-authorization EdDSA (BabyJubjub) — verify a signature over the poseidon intent digest.
+// Spend-authorization EdDSA (Jubjub on the BLS12-381 demo branch) — verify a signature over the poseidon intent digest.
 export { verifyEDDSA, signEDDSA, getPublicSpendingKey, getPublicViewingKey } from '../../vendor/railgun-engine/dist/utils/keys-utils';
 
 // Note ECIES: viewing-key blinding + ECDH shared symmetric key for note ciphertext encrypt/decrypt.
@@ -60,3 +61,5 @@ export type { AddressData } from '../../vendor/railgun-engine/dist/key-derivatio
 
 // BabyJubJub point pack/unpack — the spending-public-key compression used by shareable viewing keys.
 export { Babyjubjub } from '../../vendor/railgun-engine/dist/key-derivation/babyjubjub';
+// BLS12-381 demo branch (armada-poc#674): Jubjub curve checks for spending public keys.
+export { inCurve as jubjubInCurve, inSubgroup as jubjubInSubgroup } from '../../vendor/railgun-engine/dist/utils/bls/jubjub';

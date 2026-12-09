@@ -6,8 +6,8 @@ import { TRANSACTION_STRUCT } from './decode';
 import { transactionToTuple, type TransactionData } from './serialize';
 import type { TransactCalldata } from './index';
 
-// The wrapper entry points, byte-exact against the deployed contracts (selectors 0x2bcba06a /
-// 0xf2987ad1 / 0x7e220759). Each embeds the on-chain `Transaction` at arg 0.
+// The wrapper entry points, byte-exact against the BLS12-381 demo contracts (armada-poc feature/674-bls12-381-demo; selectors 0xfd0fcb1e /
+// 0xfc763c36 / 0x6620737f). Each embeds the on-chain `Transaction` at arg 0.
 const WRAPPER_ABI = [
   `function atomicCrossChainUnshield(${TRANSACTION_STRUCT} _transaction, uint32 destinationDomain, address finalRecipient, uint256 maxFee, bytes32 uniqueNonce) returns (uint64)`,
   `function lendAndShield(${TRANSACTION_STRUCT} _transaction, bytes32 _npk, (bytes32[3] encryptedBundle, bytes32 shieldKey) _shieldCiphertext) returns (uint256)`,

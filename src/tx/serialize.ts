@@ -1,5 +1,5 @@
 // ABOUTME: transact() calldata serializer (SPEC §4.6) — the inverse of decodeTransact. Encodes proved
-// ABOUTME: Transaction structs (SnarkProof with the on-chain G2 coordinate swap) into transact() calldata.
+// ABOUTME: Transaction structs (SnarkProof in the pool's EIP-2537 BLS12-381 layout) into transact() calldata.
 
 import { Interface } from 'ethers';
 import { TRANSACT_ABI } from './decode';
@@ -53,27 +53,34 @@ function ciphertextTuple(ct: CommitmentCiphertextV2): unknown[] {
   ];
 }
 
-/**
- * SnarkProof struct from a Groth16Proof, applying the on-chain G2 coordinate swap. snarkjs emits the
- * G2 point `b` with each field-element pair in [c0, c1] order; the solidity pairing check expects them
- * reversed ([c1, c0]). Without the swap the proof will not verify on-chain.
- */
-function proofTuple(p: Groth16Proof): unknown[] {
-  return [
-    [BigInt(p.a[0]), BigInt(p.a[1])],
-    [
-      [BigInt(p.b[0][1]), BigInt(p.b[0][0])], // b.x swapped
-      [BigInt(p.b[1][1]), BigInt(p.b[1][0])], // b.y swapped
-    ],
-    [BigInt(p.c[0]), BigInt(p.c[1])],
-  ];
+/** BLS12-381 base-field modulus p (point coordinates must be canonical: 0 <= c < p). */
+const BLS12_381_FP =
+  0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaabn;
+const TWO_256 = 1n << 256n;
+
+/** One base-field coordinate as the EIP-2537 [hi, lo] word pair (64-byte big-endian, top 16 bytes zero). */
+function fpWords(value: string): [bigint, bigint] {
+  const v = BigInt(value);
+  if (v < 0n || v >= BLS12_381_FP) throw new Error('proof coordinate is not a canonical BLS12-381 base-field element');
+  return [v / TWO_256, v % TWO_256];
 }
 
 /**
- * The on-chain `Transaction` struct as an ABI positional tuple (proof G2-swapped, fields b32-encoded).
+ * SnarkProof struct from a Groth16Proof in the pool's EIP-2537 layout (BLS12-381 demo branch, armada-poc#674):
+ * G1 = (x[hi, lo], y[hi, lo]); G2 = (x[c0.hi, c0.lo, c1.hi, c1.lo], y[...]). snarkjs already emits Fp2
+ * elements as [c0, c1], which is EIP-2537's order, so there is no BN254-style swap.
+ */
+function proofTuple(p: Groth16Proof): unknown[] {
+  const g1 = (pt: [string, string]) => [fpWords(pt[0]), fpWords(pt[1])];
+  const fp2 = (c: [string, string]) => [...fpWords(c[0]), ...fpWords(c[1])];
+  return [g1(p.a), [fp2(p.b[0]), fp2(p.b[1])], g1(p.c)];
+}
+
+/**
+ * The on-chain `Transaction` struct as an ABI positional tuple (proof in EIP-2537 layout, fields b32-encoded).
  * Exposed so consumers can embed a proved transaction inside a WRAPPER call (e.g.
  * `atomicCrossChainUnshield(transaction, ...)`, `lendAndShield(transaction, ...)`) via
- * `Interface.encodeFunctionData` — without re-deriving the swap/encoding. For a bare `transact()` use
+ * `Interface.encodeFunctionData` — without re-deriving the proof encoding. For a bare `transact()` use
  * `buildTransactCalldata` instead.
  */
 export function transactionToTuple(tx: TransactionData): unknown[] {
